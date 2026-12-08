@@ -33,12 +33,12 @@
     .skip { position: absolute; inset: .6rem .6rem auto auto; translate: 0 -170%; padding: .5rem 1rem; background: var(--accent); color: #fff; z-index: 1 }
     .skip:focus { translate: none }
     .nav { min-height: 76px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1.25rem; border-block-end: 1px solid var(--line) }
-    .brand { display: inline-flex; gap: .65rem; align-items: center; font-weight: 850 }
-    .mark { display: grid; place-items: center; width: 36px; aspect-ratio: 1; background: var(--accent); color: #fff; border-radius: 10px; font: 900 1.1rem/1 system-ui, sans-serif }
+    .brand { display: inline-flex; align-items: center; min-height: 44px; font-size: 1.13rem; font-weight: 900; white-space: nowrap }
     .nav-links { display: flex; flex-wrap: wrap; gap: 0 1.4rem; color: var(--muted); font-size: .92rem }
-    .nav-links a { display: inline-flex; align-items: center; min-height: 42px }
+    .nav-links a { display: inline-flex; align-items: center; min-height: 44px }
     .nav-links a:hover, .footer a:hover { color: var(--accent) }
-    .hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; gap: clamp(24px, 5vw, 70px); margin-block: clamp(20px, 4vw, 48px); padding: clamp(22px, 4.8vw, 60px); border-radius: 34px; background: linear-gradient(140deg, var(--soft), var(--panel) 76%); border: 1px solid var(--line) }
+    .nav-links .nav-contact { padding-inline: .85rem; border-radius: 99px; background: var(--soft); color: var(--accent); font-weight: 750 }
+    .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); align-items: center; gap: clamp(24px, 5vw, 70px); margin-block: clamp(20px, 4vw, 48px); padding: clamp(22px, 4.8vw, 60px); border-radius: 34px; background: linear-gradient(145deg, #f8fcff, #fff 61%); border: 1px solid var(--line); box-shadow: 0 14px 40px var(--shadow) }
     h1 { font-size: clamp(2.8rem, 6.4vw, 5.2rem); font-weight: 900; line-height: 1.23 }
     .role { color: var(--accent); font-size: clamp(1.13rem, 2.4vw, 1.6rem); font-weight: 750 }
     .intro { max-width: 37rem; margin-block-start: .9rem; color: var(--muted); line-height: 2 }
@@ -47,20 +47,21 @@
     .button:hover { border-color: var(--accent) }
     .primary { color: #fff; background: var(--accent); border-color: var(--accent) }
     .primary:hover { box-shadow: 0 0 0 3px var(--strong) }
-    .hero-art { position: relative; isolation: isolate; display: grid; place-items: center; min-width: 0; min-height: clamp(265px, 35vw, 390px); overflow: hidden; border-radius: 28px; background: radial-gradient(#1475be55 1px, transparent 1px) 0 0 / 18px 18px, linear-gradient(145deg, #e6f7ff, #a9d8fc) }
-    .hero-art::before, .hero-art::after { content: ""; position: absolute; z-index: -1; width: 73%; height: 29%; background: linear-gradient(100deg, #54c4f7, #1875dc); transform: skewX(-38deg) rotate(-23deg) }
-    .hero-art::before { inset: 20% 12% auto auto }
-    .hero-art::after { inset: auto auto 12% 9%; opacity: .46 }
-    .device { width: clamp(138px, 19vw, 190px); padding: 8px; border: 1px solid #2e69a0; border-radius: 25px; background: #12355f; box-shadow: 12px 19px 36px #08366538; transform: rotate(-8deg) }
-    .screen { display: grid; gap: 8px; padding: 17px 10px 11px; border-radius: 18px; background: #fff; direction: ltr }
-    .device-notch { width: 30%; height: 5px; background: #113d69; border-radius: 99px; justify-self: center }
-    .screen-title { color: #12355f; font: 800 1rem/1.4 system-ui, sans-serif; margin-block: 4px }
-    .screen-feature { display: flex; align-items: end; gap: 5px; height: clamp(61px, 8vw, 94px); padding: 12px; border-radius: 10px; background: #e5f4ff }
-    .screen-feature i { flex: 1; height: var(--height); background: linear-gradient(#46bcf6, #1373d5); border-radius: 4px }
-    .screen-row { display: flex; gap: 7px; align-items: center; padding: 5px 0 }
-    .screen-row::before { content: ""; width: 18px; height: 18px; border-radius: 5px; background: #b9e6ff }
-    .screen-row::after { content: ""; width: 56%; height: 5px; border-radius: 9px; background: #d0e4f9 }
-    .tech-label { position: absolute; inset: auto auto 7% 7%; padding: .42rem .72rem; color: #12355f; background: #fff; border: 1px solid #a3c8ed; border-radius: 99px; font: 700 .84rem/1.35 system-ui, sans-serif; direction: ltr; box-shadow: 0 8px 18px #08366515 }
+    .hero-art { position: relative; isolation: isolate; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); align-content: center; min-width: 0; min-height: clamp(290px, 34vw, 390px); padding: clamp(14px, 3vw, 34px); overflow: hidden; border: 1px solid #c9e6fc; border-radius: 27px; background: radial-gradient(#3989c649 1px, transparent 1px) 0 0 / 17px 17px, linear-gradient(135deg, #eff9ff, #c0e5ff 75%, #a9dafa); direction: ltr }
+    .hero-art::before { content: ""; position: absolute; inset: -35% -36% auto auto; z-index: -1; width: 90%; aspect-ratio: 1; border: 1px solid #55a9e3; border-radius: 50%; box-shadow: 0 0 0 25px #55a9e325, 0 0 0 50px #55a9e31b }
+    .editor { grid-column: 1 / 12; z-index: 1; min-width: 0; border: 1px solid #2c567f; border-radius: 15px; background: #0e2540; color: #e6f2ff; box-shadow: 0 15px 28px #103d6a30 }
+    .editor-bar { display: flex; align-items: center; justify-content: space-between; gap: .7rem; border-block-end: 1px solid #34516e; padding: .55rem .8rem; color: #d4e8fb; font: 650 .77rem/1.5 ui-monospace, Consolas, monospace }
+    .editor-dots { display: flex; gap: 4px }
+    .editor-dots i { width: 6px; height: 6px; border-radius: 50%; background: #7bacda }
+    .editor-dots i:last-child { background: #8be5ff }
+    .editor pre { margin: 0; padding: .8rem; font: 500 clamp(.68rem, 1.2vw, .91rem)/1.7 ui-monospace, Consolas, monospace; overflow: auto }
+    .editor code { font: inherit }
+    .code-type { color: #83dfff }
+    .code-string { color: #b4e79b }
+    .ui-preview { grid-column: 4 / -1; z-index: 2; min-width: 0; margin-block-start: -.36rem; padding: .78rem .9rem; border: 1px solid #a8cdec; border-radius: 15px; background: #fff; color: #163f6c; box-shadow: 0 12px 28px #103d6a20; font: 700 .85rem/1.5 system-ui, sans-serif }
+    .ui-preview small { color: #4a637d; font-size: .73rem }
+    .ui-sample { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .36rem; margin-block-start: .49rem }
+    .ui-sample b { color: #fff; background: var(--accent); padding: .22rem .6rem; border-radius: 99px; font-size: .73rem }
     .job, .project, .skill, .contact { border: 1px solid var(--line); border-radius: 20px; background: var(--panel); box-shadow: 0 8px 20px var(--shadow) }
     .section { border-block-start: 1px solid var(--line); padding-block: clamp(36px, 6vw, 72px) }
     .section > h2 { margin-block-end: 1.25rem }
@@ -93,20 +94,18 @@
     .project-link:hover { color: #12355f }
     @media (prefers-reduced-motion: no-preference) {
       .hero-copy { animation: enter .48s ease-out both }
-      .device { animation: device-in .65s cubic-bezier(.16,.75,.3,1) both }
-      .screen-feature i { transform-origin: bottom; animation: rise .55s .22s ease-out both }
+      .editor { animation: enter .55s .08s ease-out both }
+      .ui-preview { animation: enter .5s .23s ease-out both }
       .button { transition: background-color .18s, border-color .18s, box-shadow .18s }
       .project { transition: border-color .2s, box-shadow .2s }
       .project:is(:hover, :focus-within) { border-color: #7fbaf5; box-shadow: 0 12px 25px #0756af20 }
       @keyframes enter { from { opacity: 0; transform: translateY(9px) } to { opacity: 1; transform: none } }
-      @keyframes device-in { from { opacity: 0; transform: translateY(13px) rotate(-11deg) } to { opacity: 1; transform: rotate(-8deg) } }
-      @keyframes rise { from { transform: scaleY(.18) } to { transform: scaleY(1) } }
     }
     .footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1.3rem; padding-block: 1.2rem; border-block-start: 1px solid var(--line); color: var(--muted); font-size: .9rem }
     @media (max-width: 680px) {
       .wrap { width: calc(100% - 32px) }
       .nav { padding-block-start: .65rem }
-      .nav-links { order: 3; flex-basis: 100%; gap: 0 1rem }
+      .nav-links { order: 3; flex-basis: 100%; gap: .15rem .85rem }
       .hero, .grid { grid-template-columns: 1fr }
       .hero-art { width: 100%; justify-self: center }
     }
@@ -114,6 +113,9 @@
       .wrap { width: calc(100% - 24px) }
       .nav { gap: .4rem }
       .hero { padding: 17px }
+      .hero-art { min-height: 255px }
+      .editor { grid-column: 1 / -1 }
+      .ui-preview { grid-column: 3 / -1 }
     }
     @media print {
       :root { color-scheme: light; --bg: #fff; --text: #141414; --panel: #fff; --muted: #373737; --accent: #174979; --line: #c9c9c9 }
@@ -134,13 +136,13 @@
   <a class="skip" href="#main">رفتن به محتوای اصلی</a>
   <header class="wrap">
     <nav class="nav" aria-label="منوی اصلی">
-      <a class="brand" href="#top"><span class="mark" aria-hidden="true">M.</span> مهدی سعادت</a>
+      <a class="brand" href="#top">مهدی سعادت</a>
       <div class="nav-links">
         <a href="#experience">سوابق کاری</a>
         <a href="#work">نمونه‌کارها</a>
         <a href="#skills">مهارت‌ها</a>
         <a href="#education">تحصیلات</a>
-        <a href="#contact">تماس</a>
+        <a class="nav-contact" href="#contact">تماس</a>
       </div>
     </nav>
   </header>
@@ -156,15 +158,19 @@
         </div>
       </div>
       <div class="hero-art" aria-hidden="true">
-        <div class="device">
-          <div class="screen">
-            <span class="device-notch"></span>
-            <span class="screen-title">Activity</span>
-            <div class="screen-feature"><i style="--height:32%"></i><i style="--height:53%"></i><i style="--height:43%"></i><i style="--height:74%"></i><i style="--height:93%"></i></div>
-            <span class="screen-row"></span><span class="screen-row"></span>
-          </div>
+        <div class="editor">
+          <div class="editor-bar"><span>home_view.dart</span><span class="editor-dots"><i></i><i></i><i></i></span></div>
+          <pre><code><span class="code-type">FilledButton</span>(
+  onPressed: openProjects,
+  child: const <span class="code-type">Text</span>(
+    <span class="code-string">'View projects'</span>,
+  ),
+)</code></pre>
         </div>
-        <span class="tech-label">Flutter / Dart</span>
+        <div class="ui-preview">
+          <small>Flutter preview</small>
+          <div class="ui-sample"><span>Selected work</span><b>View projects</b></div>
+        </div>
       </div>
     </section>
 
