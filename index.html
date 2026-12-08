@@ -3,23 +3,37 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#090914">
-  <meta name="description" content="رزومهٔ مهدی سعادت، توسعه‌دهندهٔ نرم‌افزار با تمرکز بر Flutter و Blazor، مدیر ارشد فناوری نوااکد و برنامه‌نویس فریلنسر.">
+  <meta name="theme-color" content="#f5f4ff">
+  <meta name="description" content="رزومه و نمونه‌کارهای مهدی سعادت، برنامه‌نویس موبایل در نوااکد و توسعه‌دهندهٔ فریلنسر Flutter و وب.">
   <title>مهدی سعادت | رزومه و نمونه‌کارهای توسعه نرم‌افزار</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <style>
     :root {
-      color-scheme: dark;
-      --bg: #090914;
-      --panel: #111a17;
-      --text: #f6f4ff;
-      --muted: #bbb8cf;
-      --green: #8de0c1;
-      --peach: #ff9b72;
-      --gold: #f2c879;
-      --line: #ffffff25;
+      color-scheme: light;
+      --bg: #f5f4ff;
+      --panel: #fff;
+      --text: #24203c;
+      --muted: #514d69;
+      --green: #4a35a8;
+      --line: #dcd7ee;
+      --soft: #e6ddff;
+      --strong: #d1c2ff;
+      --pop: #ffcc9a;
+      --mint: #d0f2d9;
+      --blue: #dceaff;
+      --shadow: #38287c12;
+    }
+    :root[data-theme="mint"] {
+      --bg: #eff8f4; --text: #19342e; --muted: #425e55; --green: #176444;
+      --line: #c9ded4; --soft: #d9f1e4; --strong: #abe3cc; --pop: #ffe2a6;
+      --mint: #c6e7ea; --blue: #deedff; --shadow: #17544114;
+    }
+    :root[data-theme="peach"] {
+      --bg: #fff5eb; --text: #38251f; --muted: #644f45; --green: #9e3b24;
+      --line: #ead4c7; --soft: #ffe2d4; --strong: #ffc1af; --pop: #ffe29a;
+      --mint: #d5efdc; --blue: #e8e1ff; --shadow: #813d2314;
     }
     *, *::before, *::after { box-sizing: border-box }
     body { margin: 0; background: var(--bg); color: var(--text); font: 400 1rem/1.9 Vazirmatn, Tahoma, sans-serif }
@@ -28,75 +42,90 @@
     h1, h2, h3, p { margin: 0 }
     h1, h2, h3 { line-height: 1.4 }
     .wrap { width: min(1120px, calc(100% - 48px)); margin-inline: auto }
-    .skip { position: absolute; inset: .6rem .6rem auto auto; translate: 0 -170%; padding: .5rem 1rem; background: var(--green); color: var(--bg); z-index: 1 }
+    .skip { position: absolute; inset: .6rem .6rem auto auto; translate: 0 -170%; padding: .5rem 1rem; background: var(--green); color: #fff; z-index: 1 }
     .skip:focus { translate: none }
-    .nav { min-height: 76px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1.75rem; border-block-end: 1px solid var(--line) }
+    .nav { min-height: 76px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1.25rem; border-block-end: 1px solid var(--line) }
     .brand { display: inline-flex; gap: .65rem; align-items: center; font-weight: 850 }
-    .mark { display: grid; place-items: center; width: 36px; aspect-ratio: 1; background: var(--green); color: var(--bg); border-radius: 10px; font: 900 1.1rem/1 system-ui, sans-serif }
+    .mark { display: grid; place-items: center; width: 36px; aspect-ratio: 1; background: var(--green); color: #fff; border-radius: 10px; font: 900 1.1rem/1 system-ui, sans-serif }
     .nav-links { display: flex; flex-wrap: wrap; gap: 0 1.4rem; color: var(--muted); font-size: .92rem }
     .nav-links a { display: inline-flex; align-items: center; min-height: 42px }
     .nav-links a:hover, .footer a:hover { color: var(--green) }
-    .hero { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: center; gap: clamp(24px, 6vw, 82px); padding-block: clamp(42px, 8vw, 96px) }
-    h1 { font-size: clamp(2.85rem, 7vw, 5.25rem); font-weight: 900 }
+    .theme-picker { display: flex; align-items: center; gap: .26rem; margin: 0; padding: .2rem .32rem; border: 1px solid var(--line); background: var(--panel); border-radius: 30px }
+    .theme-picker[hidden] { display: none }
+    .swatch { display: grid; place-items: center; width: 37px; height: 37px; cursor: pointer; border: 1px solid transparent; background: transparent; color: #24203c; border-radius: 50%; font: 800 .85rem/1 system-ui, sans-serif }
+    .swatch::before { content: ""; grid-area: 1 / 1; border-radius: 50%; background: var(--swatch); width: 24px; height: 24px }
+    .swatch[aria-pressed="true"] { border-color: var(--green) }
+    .swatch[aria-pressed="true"]::after { content: "✓"; grid-area: 1 / 1; z-index: 1 }
+    .swatch:focus-visible { outline: 2px solid var(--green); outline-offset: 2px }
+    .hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; gap: clamp(24px, 5vw, 70px); margin-block: clamp(20px, 4vw, 48px); padding: clamp(22px, 4.8vw, 60px); border-radius: 34px; background: linear-gradient(140deg, var(--soft), var(--panel) 76%); border: 1px solid var(--line) }
+    h1 { font-size: clamp(2.8rem, 6.4vw, 5.2rem); font-weight: 900; line-height: 1.23 }
     .role { color: var(--green); font-size: clamp(1.13rem, 2.4vw, 1.6rem); font-weight: 750 }
     .intro { max-width: 37rem; margin-block-start: .9rem; color: var(--muted); line-height: 2 }
     .actions { display: flex; flex-wrap: wrap; gap: .7rem; margin-block-start: 1.4rem }
-    .button { display: inline-flex; min-height: 46px; align-items: center; padding: .52rem 1.08rem; border: 1px solid var(--line); border-radius: 12px; font-weight: 750; font-size: .94rem }
+    .button { display: inline-flex; min-height: 46px; align-items: center; padding: .52rem 1.13rem; border: 1px solid var(--line); border-radius: 99px; font-weight: 750; font-size: .94rem; background: var(--panel) }
     .button:hover { border-color: var(--green) }
-    .primary { color: var(--bg); background: var(--green); border-color: var(--green) }
-    .primary:hover { background: #b0f0d7 }
-    .summary, .job, .project, .skill, .contact { border: 1px solid var(--line); border-radius: 18px; background: var(--panel) }
-    .summary { padding: clamp(1rem, 4vw, 2.1rem); background: radial-gradient(ellipse at 2% 2%, #243d35, transparent 70%), var(--panel) }
-    .summary h2 { font-size: 1.12rem; margin-block-end: .45rem }
-    .summary dl { margin: 0 }
-    .summary dl div { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .25rem 1.5rem; padding-block: .62rem }
-    .summary dl div + div { border-block-start: 1px solid var(--line) }
-    .summary dt { color: var(--muted) }
-    .summary dd { margin: 0; color: var(--green); font-weight: 750 }
+    .primary { color: #fff; background: var(--green); border-color: var(--green) }
+    .primary:hover { box-shadow: 0 0 0 3px var(--strong) }
+    .portrait { position: relative; isolation: isolate; display: grid; place-items: center; margin: 0; padding: clamp(20px, 4vw, 46px); min-width: 0; border-radius: 26px; background: radial-gradient(var(--green) .7px, transparent .9px) 0 0 / 14px 14px, var(--strong); }
+    .photo-card { display: block; width: min(100%, 252px); margin: 0; padding: 8px; border: 1px solid #fff; border-radius: 18px; background: #fff; transform: rotate(-5deg); box-shadow: 0 14px 30px #24203c35 }
+    .photo-card img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 35%; border-radius: 10px }
+    .photo-caption { display: block; padding: .46rem .2rem .15rem; color: #24203c; text-align: center; font-size: .81rem; font-weight: 750 }
+    .sticker { position: absolute; inset-inline-end: 3%; inset-block-end: 7%; padding: .32rem .62rem; border: 1px solid #24203c; border-radius: 7px; background: var(--pop); color: #24203c; font: 800 .78rem/1.3 system-ui, sans-serif; transform: rotate(7deg); direction: ltr }
+    .spark { position: absolute; inset-inline-start: 4%; inset-block-start: 4%; color: var(--green); font: 800 clamp(1.7rem, 5vw, 3.2rem)/1 system-ui, sans-serif }
+    .job, .project, .skill, .contact { border: 1px solid var(--line); border-radius: 20px; background: var(--panel); box-shadow: 0 8px 20px var(--shadow) }
     .section { border-block-start: 1px solid var(--line); padding-block: clamp(36px, 6vw, 72px) }
     .section > h2 { margin-block-end: 1.25rem }
     h2 { font-size: clamp(1.75rem, 4.1vw, 2.7rem); font-weight: 900 }
     h3 { font-size: 1.16rem; font-weight: 800 }
     .jobs { display: grid; gap: .8rem }
     .job { padding: clamp(1rem, 2.8vw, 1.65rem); border-inline-start: 3px solid var(--green) }
-    .job:nth-child(2) { border-inline-start-color: var(--gold) }
-    .job:nth-child(3) { border-inline-start-color: var(--peach) }
+    .job:nth-child(2) { border-inline-start-color: var(--strong) }
+    .job:nth-child(3) { border-inline-start-color: var(--pop) }
     .job-header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .4rem 1rem }
     .org { margin-block-start: .25rem; color: var(--green); font-weight: 650 }
-    .duration { color: var(--gold); font-size: .9rem; font-weight: 700 }
+    .duration { padding: .15rem .65rem; border-radius: 99px; color: var(--text); background: var(--soft); font-size: .85rem; font-weight: 700 }
+    .duration.active { background: var(--mint) }
     .job ul { margin: .55rem 0 0; padding-inline-start: 1.15rem; color: var(--muted) }
     .job li::marker { color: var(--green) }
     .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem }
     .project, .skill { padding: clamp(1rem, 3vw, 1.55rem) }
-    .project:nth-child(1) { border-block-start-color: var(--green) }
-    .project:nth-child(2) { border-block-start-color: var(--peach) }
-    .project:nth-child(3) { border-block-start-color: #6faeff }
-    .project:nth-child(4) { border-block-start-color: var(--gold) }
+    .project { display: flex; flex-direction: column; border-block-start: 5px solid var(--card-color); background: linear-gradient(150deg, var(--card-color), var(--panel) 58%) }
+    .project:nth-child(1) { --card-color: var(--mint) }
+    .project:nth-child(2) { --card-color: var(--pop) }
+    .project:nth-child(3) { --card-color: var(--blue) }
+    .project:nth-child(4) { --card-color: var(--soft) }
     .category { color: var(--green); font-size: .88rem; font-weight: 600; margin-block-end: .28rem }
     .project p:not(.category), .skill p, .contact p { color: var(--muted); margin-block-start: .5rem }
-    .tags { display: flex; flex-wrap: wrap; gap: .4rem; margin: .8rem 0 0; padding: 0; list-style: none }
-    .tags li { border: 1px solid var(--line); border-radius: 8px; padding: .08rem .55rem; font-size: .82rem; color: var(--text) }
-    .contact { padding: clamp(1.1rem, 5vw, 2.75rem); background: linear-gradient(130deg, #1d3129, var(--panel) 70%) }
+    .tags { display: flex; flex-wrap: wrap; gap: .4rem; margin: auto 0 0; padding: .8rem 0 0; list-style: none }
+    .tags li { border: 1px solid var(--line); border-radius: 8px; padding: .08rem .55rem; font-size: .82rem; color: var(--text); background: var(--panel) }
+    .contact { padding: clamp(1.1rem, 5vw, 2.75rem); background: linear-gradient(130deg, var(--soft), var(--panel) 74%) }
     .contact .email { overflow-wrap: anywhere }
     .footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1.3rem; padding-block: 1.2rem; border-block-start: 1px solid var(--line); color: var(--muted); font-size: .9rem }
     @media (max-width: 680px) {
       .wrap { width: calc(100% - 32px) }
-      .nav { padding-block-start: .65rem; justify-content: flex-start }
-      .nav-links { flex-basis: 100%; gap: 0 1rem }
+      .nav { padding-block-start: .65rem }
+      .nav-links { order: 3; flex-basis: 100%; gap: 0 1rem }
       .hero, .grid { grid-template-columns: 1fr }
+      .portrait { width: min(100%, 390px); justify-self: center }
+    }
+    @media (max-width: 370px) {
+      .wrap { width: calc(100% - 24px) }
+      .nav { gap: .4rem }
+      .swatch { width: 31px; height: 31px }
+      .hero { padding: 17px }
+      .sticker { inset-inline-end: -2% }
     }
     @media print {
-      :root { color-scheme: light; --bg: #fff; --text: #141414; --panel: #fff; --muted: #373737; --green: #194f3e; --gold: #735417; --line: #c9c9c9 }
-      body, .summary, .contact { background: #fff; font-size: 10pt }
+      :root { color-scheme: light; --bg: #fff; --text: #141414; --panel: #fff; --muted: #373737; --green: #194f3e; --line: #c9c9c9 }
+      body, .hero, .contact, .project { background: #fff; font-size: 10pt }
       .wrap { width: 100% }
-      .nav, .skip, .footer, .hero .actions, .contact .actions a:not(.email) { display: none }
+      .nav, .skip, .footer, .portrait, .hero .actions, .contact .actions a:not(.email) { display: none }
       .hero, .section { padding-block: 12pt }
-      .hero { display: block }
+      .hero { display: block; border: 0; margin: 0 }
       .hero h1 { font-size: 22pt }
       h2 { font-size: 16pt }
       h3 { font-size: 11pt }
-      .summary { margin-block-start: 10pt }
-      .job, .project, .skill { break-inside: avoid; padding: 8pt }
+      .job, .project, .skill { break-inside: avoid; padding: 8pt; box-shadow: none }
     }
   </style>
 </head>
@@ -112,43 +141,46 @@
         <a href="#education">تحصیلات</a>
         <a href="#contact">تماس</a>
       </div>
+      <div class="theme-picker" role="group" aria-label="تم رنگی" hidden>
+        <button class="swatch" type="button" data-palette="iris" style="--swatch:#d1c2ff" aria-label="تم یاسی" aria-pressed="true" title="یاسی"></button>
+        <button class="swatch" type="button" data-palette="mint" style="--swatch:#abe3cc" aria-label="تم نعنایی" aria-pressed="false" title="نعنایی"></button>
+        <button class="swatch" type="button" data-palette="peach" style="--swatch:#ffc1af" aria-label="تم هلویی" aria-pressed="false" title="هلویی"></button>
+      </div>
     </nav>
   </header>
   <main class="wrap" id="main">
     <section class="hero" aria-labelledby="name">
       <div>
         <h1 id="name">مهدی سعادت</h1>
-        <p class="role">توسعه‌دهندهٔ نرم‌افزار و مدیر ارشد فناوری</p>
-        <p class="intro">با Flutter برای اندروید و iOS اپلیکیشن می‌سازم و تجربهٔ توسعهٔ وب با Blazor و C# دارم. سه سال به‌صورت فریلنس روی پروژه‌های موبایل و وب کار کرده‌ام و در نوااکد مسئولیت مدیریت فناوری را بر عهده دارم.</p>
+        <p class="role">برنامه‌نویس موبایل و توسعه‌دهندهٔ وب</p>
+        <p class="intro">در نوااکد با Flutter برای اندروید و iOS اپلیکیشن می‌سازم. به‌صورت فریلنس هم در کارلنسر و آپ‌ورک روی پروژه‌های موبایل و وب کار می‌کنم و تجربهٔ توسعهٔ وب با Blazor و C# دارم.</p>
         <div class="actions">
           <a class="button primary" href="#experience">سوابق کاری</a>
           <a class="button" href="#work">مشاهدهٔ نمونه‌کارها</a>
         </div>
       </div>
-      <aside class="summary" aria-labelledby="summary-title">
-        <h2 id="summary-title">خلاصهٔ رزومه</h2>
-        <dl>
-          <div><dt>مدیریت فناوری</dt><dd><bdi>CTO</bdi> نوااکد</dd></div>
-          <div><dt>توسعهٔ مستقل</dt><dd>۳ سال فریلنس</dd></div>
-          <div><dt>توسعهٔ موبایل</dt><dd><bdi>Flutter / Dart</bdi></dd></div>
-          <div><dt>توسعهٔ وب</dt><dd><bdi>Blazor / C#</bdi></dd></div>
-        </dl>
-      </aside>
+      <div class="portrait">
+        <span class="spark" aria-hidden="true">✦</span>
+        <figure class="photo-card">
+          <img src="./portrait.jpg" width="640" height="854" alt="عکس مهدی سعادت" fetchpriority="high">
+          <figcaption class="photo-caption"><bdi>Mehdi Saadat</bdi></figcaption>
+        </figure>
+        <span class="sticker" aria-hidden="true">&lt; Flutter /&gt;</span>
+      </div>
     </section>
 
     <section class="section" id="experience" aria-labelledby="experience-title">
       <h2 id="experience-title">سوابق کاری</h2>
       <div class="jobs">
         <article class="job">
-          <header class="job-header"><h3>مدیر ارشد فناوری <bdi>(CTO)</bdi></h3></header>
+          <header class="job-header"><h3>برنامه‌نویس موبایل</h3><span class="duration active">از ۱ سال پیش تاکنون</span></header>
           <p class="org">نوااکد <bdi>(NovaaCode)</bdi></p>
           <ul>
-            <li>مدیریت فنی توسعهٔ راهکارهای نرم‌افزاری نوااکد برای کسب‌وکارها.</li>
-            <li>حوزهٔ فعالیت نوااکد شامل نرم‌افزار اختصاصی، CRM، اتوماسیون و ابزارهای هوش مصنوعی است.</li>
+            <li>توسعهٔ اپلیکیشن موبایل با Flutter و Dart برای اندروید و iOS.</li>
           </ul>
         </article>
         <article class="job">
-          <header class="job-header"><h3>توسعه‌دهندهٔ فریلنسر موبایل و وب</h3><span class="duration">۳ سال</span></header>
+          <header class="job-header"><h3>توسعه‌دهندهٔ فریلنسر موبایل و وب</h3><span class="duration active">از ۳ سال پیش تاکنون</span></header>
           <p class="org">کارلنسر و آپ‌ورک <bdi>(Upwork)</bdi></p>
           <ul>
             <li>توسعهٔ سفارش‌های مشتریان، از بررسی نیاز و طراحی رابط تا پیاده‌سازی و استقرار.</li>
@@ -228,5 +260,26 @@
     </section>
   </main>
   <footer class="wrap footer"><span>مهدی سعادت</span><a href="#top">بازگشت به بالا</a></footer>
+  <script>
+    const picker = document.querySelector('.theme-picker');
+    const swatches = [...picker.querySelectorAll('button')];
+    function selectPalette(palette) {
+      document.documentElement.dataset.theme = palette;
+      for (const swatch of swatches) {
+        swatch.setAttribute('aria-pressed', String(swatch.dataset.palette === palette));
+      }
+    }
+    try {
+      const saved = localStorage.getItem('portfolio-theme');
+      if (swatches.some(swatch => swatch.dataset.palette === saved)) selectPalette(saved);
+    } catch {}
+    for (const swatch of swatches) {
+      swatch.addEventListener('click', () => {
+        selectPalette(swatch.dataset.palette);
+        try { localStorage.setItem('portfolio-theme', swatch.dataset.palette); } catch {}
+      });
+    }
+    picker.hidden = false;
+  </script>
 </body>
 </html>
